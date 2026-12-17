@@ -2,7 +2,7 @@ const path=require('node:path');
 const fs=require('node:fs');
 const {execFileSync}=require('node:child_process');
 const {bundle}=require('@remotion/bundler');
-const {selectComposition,renderMedia}=require('@remotion/renderer');
+const {selectComposition,renderMedia,RenderInternals}=require('@remotion/renderer');
 
 async function main(){
   const partArg=process.argv.find(arg=>arg.startsWith('--part='));
@@ -11,14 +11,15 @@ async function main(){
     const files=Array.from({length:5},(_,i)=>path.join(folder,`part-${i}.mp4`));
     files.forEach(file=>{if(!fs.existsSync(file))throw new Error(`Missing ${file}`);});
     const list=path.join(folder,'concat.txt');
-    fs.writeFileSync(list,files.map(file=>`file '${file.replaceAll("'","'\\''")}'`).join('\n')+'\n');
+    fs.writeFileSync(list,files.map(file=>`file '${file.split(path.sep).join('/').replaceAll("'","'\\''")}'`).join('\n')+'\n');
     const mix=path.join(folder,'full-mix.wav');
     if(!process.argv.includes('--reuse-audio')||!fs.existsSync(mix)){
       const audioServeUrl=await bundle({entryPoint:path.resolve('src/index.ts'),rspack:true});
       const audioComposition=await selectComposition({serveUrl:audioServeUrl,id:'Diploma-Audio-Mix'});
       await renderMedia({serveUrl:audioServeUrl,composition:audioComposition,codec:'wav',outputLocation:mix,concurrency:1});
     }
-    execFileSync(path.resolve('node_modules/@remotion/compositor-linux-x64-gnu/ffmpeg'),['-v','error','-y','-f','concat','-safe','0','-i',list,'-i',mix,'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','320k','-t','45','-movflags','+faststart',path.resolve('out/china-diploma-3d.mp4')],{stdio:'inherit'});
+    const ffmpeg=RenderInternals.getExecutablePath({type:'ffmpeg',indent:false,logLevel:'error',binariesDirectory:null});
+    execFileSync(ffmpeg,['-v','error','-y','-f','concat','-safe','0','-i',list,'-i',mix,'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','320k','-t','45','-movflags','+faststart',path.resolve('out/china-diploma-3d.mp4')],{stdio:'inherit'});
     console.log('Finished: out/china-diploma-3d.mp4');return;
   }
   if(!partArg){

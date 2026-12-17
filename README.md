@@ -13,6 +13,17 @@ npm run dev
 
 Choose **Diploma-China-Full** in Studio. Individual chapters appear under **Diploma-Full-Scenes**.
 
+On Windows, install a supported Node.js release (Node 22 LTS is recommended) and Git, open PowerShell, and run:
+
+```powershell
+git clone https://github.com/Rahat1310/Videoformarket.git
+cd Videoformarket
+npm install
+npm run render
+```
+
+If you already cloned the project, run `git pull` inside the project folder before `npm install`. The finished video is `out/china-diploma-3d.mp4`. The render may take a while. To preview first, run `npm run dev` and open the address printed in the terminal. The render script uses Remotion's bundled FFmpeg on supported Windows x64, Linux, and macOS systems; it does not require a separate FFmpeg installation.
+
 ```sh
 npm run render
 ```
