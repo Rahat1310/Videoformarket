@@ -1,0 +1,47 @@
+{
+  "name": "my-video",
+  "version": "1.0.0",
+  "description": "My Remotion video",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "@remotion/motion-blur": "4.0.550",
+    "@remotion/paths": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "@types/three": "^0.185.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "^0.185.0"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.550",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "render": "node scripts/render-full-3d.cjs",
+    "render:legacy": "remotion render StudyInChina out/study-in-china.mp4",
+    "render:prototype": "remotion render Diploma-Motion-Prototype out/diploma-motion-prototype.mp4 --crf=16 --pixel-format=yuv420p --is-production=false",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "bake:3d": "node scripts/bake-3d.cjs"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
